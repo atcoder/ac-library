@@ -252,6 +252,17 @@ TEST(StringTest, SASingle) {
               suffix_array(std::vector<int>{std::numeric_limits<int>::max()}));
 }
 
+TEST(StringTest, SANonAsciiBytes) {
+    for (int n = 2; n <= 100; n++) {
+        std::string s(n, 'a');
+        s[1] = char(0x80);
+
+        std::vector<int> v(n, 'a');
+        v[1] = 0x80;
+        ASSERT_EQ(suffix_array(v, 255), suffix_array(s));
+    }
+}
+
 TEST(StringTest, LCP) {
     std::string s = "aab";
     auto sa = suffix_array(s);
